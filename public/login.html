@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login | CarePoint Hospital</title>
+    <link rel="stylesheet" href="/css/auth.css">
+    <script src="/js/auth.js" defer></script>
+</head>
+<body>
+    <main class="auth-container">
+        <section class="auth-card">
+            <a href="/" class="logo">CarePoint.</a>
+
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Login to your patient account.</p>
+
+            <form id="loginForm">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+                <p id="loginMessage" class="form-message"
+                   aria-live="polite"></p>
+            </form>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="/register.html">Register here</a>
+            </p>
+
+            <a href="/" class="back-link">Back to Home</a>
+        </section>
+    </main>
+</body>
+</html>

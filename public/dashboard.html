@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | CarePoint Hospital</title>
+    <link rel="stylesheet" href="/css/auth.css">
+    <script src="/js/auth.js" defer></script>
+</head>
+<body>
+    <header class="dashboard-header">
+        <a href="/" class="logo">CarePoint.</a>
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="dashboard-card">
+            <h1>Patient Dashboard</h1>
+            <p class="subtitle">Welcome to your CarePoint account.</p>
+
+            <p id="dashboardMessage" class="form-message"
+               aria-live="polite">Loading your profile...</p>
+
+            <div class="profile-details">
+                <h2>My Profile</h2>
+
+                <div class="profile-row">
+                    <span>Full Name</span>
+                    <strong id="patientName">Loading...</strong>
+                </div>
+
+                <div class="profile-row">
+                    <span>Email Address</span>
+                    <strong id="patientEmail">Loading...</strong>
+                </div>
+
+                <div class="profile-row">
+                    <span>Account Type</span>
+                    <strong id="patientRole">Loading...</strong>
+                </div>
+            </div>
+
+            <p class="dashboard-note">
+                Your appointment management features will be added
+                in the upcoming phases.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
