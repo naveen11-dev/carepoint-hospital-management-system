@@ -5,26 +5,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Dashboard | CarePoint Hospital</title>
+
     <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+
     <script src="/js/auth.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
 </head>
 <body>
+
     <header class="dashboard-header">
         <a href="/" class="logo">CarePoint.</a>
-        <button type="button" id="logoutButton" class="logout-button">
-            Logout
-        </button>
+
+        <nav>
+            <button type="button" id="logoutButton"
+                class="logout-button">Logout</button>
+        </nav>
     </header>
 
     <main class="dashboard-container">
+
         <section class="dashboard-card">
+
             <h1>Patient Dashboard</h1>
-            <p class="subtitle">Welcome to your CarePoint account.</p>
+
+            <p class="subtitle">
+                Welcome to your CarePoint account.
+            </p>
 
             <p id="dashboardMessage" class="form-message"
-               aria-live="polite">Loading your profile...</p>
+                aria-live="polite">
+                Loading your profile...
+            </p>
 
+            <!-- Patient Profile -->
             <div class="profile-details">
+
                 <h2>My Profile</h2>
 
                 <div class="profile-row">
@@ -41,13 +57,94 @@
                     <span>Account Type</span>
                     <strong id="patientRole">Loading...</strong>
                 </div>
+
             </div>
 
-            <p class="dashboard-note">
-                Your appointment management features will be added
-                in the upcoming phases.
-            </p>
+            <!-- Appointment Section -->
+            <section class="appointment-section">
+
+                <div class="section-heading">
+                    <h2>My Appointments</h2>
+
+                    <button type="button" id="refreshAppointments">
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="appointmentMessage"
+                    class="form-message"
+                    aria-live="polite">
+                    Loading appointments...
+                </div>
+
+                <div id="appointmentList"
+                    class="appointment-list">
+                </div>
+
+            </section>
+
+            <!-- Book Appointment -->
+            <section class="booking-section">
+
+                <h2>Book an Appointment</h2>
+
+                <form id="appointmentForm">
+
+                    <label for="doctor">Select Doctor</label>
+
+                    <select id="doctor" name="doctor" required>
+                        <option value="">Loading doctors...</option>
+                    </select>
+
+                    <label for="appointmentDate">
+                        Appointment Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="appointmentDate"
+                        name="appointmentDate"
+                        required
+                    >
+
+                    <label for="appointmentTime">
+                        Appointment Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="appointmentTime"
+                        name="appointmentTime"
+                        required
+                    >
+
+                    <label for="reason">
+                        Reason for Appointment
+                    </label>
+
+                    <textarea
+                        id="reason"
+                        name="reason"
+                        rows="3"
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="bookButton">
+                        Book Appointment
+                    </button>
+
+                </form>
+
+                <p id="bookingMessage"
+                    class="form-message"
+                    aria-live="polite">
+                </p>
+
+            </section>
+
         </section>
+
     </main>
+
 </body>
 </html>

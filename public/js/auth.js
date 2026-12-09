@@ -100,8 +100,13 @@ if (loginForm) {
                 throw new Error(data.message || 'Login failed');
             }
 
-            window.location.assign('/dashboard.html');
-
+           if (data.user.role === 'admin') {
+    window.location.assign('/admin-dashboard.html');
+} else if (data.user.role === 'doctor') {
+    window.location.assign('/doctor-dashboard.html');
+} else {
+    window.location.assign('/dashboard.html');
+}
         } catch (error) {
             showMessage(message, error.message, 'error');
 

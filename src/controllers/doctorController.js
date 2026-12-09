@@ -249,3 +249,32 @@ exports.deleteDoctor = async (req, res) => {
         });
     }
 };
+
+// Get the logged-in doctor's own profile
+exports.getMyDoctorProfile = async (req, res) => {
+    try {
+        const doctor = await Doctor.findOne({
+            user: req.user.id
+        }).select('-__v');
+
+        if (!doctor) {
+            return res.status(404).json({
+                success: false,
+                message: 'No doctor profile is linked to this account'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            doctor
+        });
+
+    } catch (error) {
+        console.error('Get doctor profile error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to retrieve doctor profile'
+        });
+    }
+};

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CarePoint Hospital</title>
+
+    <link rel="stylesheet" href="/css/admin-dashboard.css">
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/admin-dashboard.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="admin-header">
+        <a href="/" class="logo">CarePoint.</a>
+
+        <div class="header-right">
+            <span>Administrator</span>
+            <button id="logoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>Admin Dashboard</h1>
+            <p>Manage hospital operations from one place.</p>
+            <p id="adminMessage" aria-live="polite">
+                Loading administrator profile...
+            </p>
+        </section>
+
+        <!-- Admin Profile -->
+        <section class="admin-card">
+            <h2>Admin Profile</h2>
+
+            <div class="profile-grid">
+                <div>
+                    <span>Name</span>
+                    <strong id="adminName">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Email</span>
+                    <strong id="adminEmail">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Role</span>
+                    <strong id="adminRole">Loading...</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Summary -->
+        <section class="summary-grid">
+            <div class="summary-card">
+                <h3>Total Appointments</h3>
+                <p id="totalAppointments">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Appointments</h3>
+                <p id="pendingAppointments">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Doctors</h3>
+                <p id="totalDoctors">0</p>
+            </div>
+        </section>
+
+        <!-- Appointment Management -->
+        <section class="admin-card">
+            <div class="section-heading">
+                <h2>Appointment Management</h2>
+
+                <button id="refreshAppointments" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <p id="appointmentMessage" aria-live="polite"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTableBody">
+                        <tr>
+                            <td colspan="7">Loading appointments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Doctor Management -->
+        <section class="admin-card">
+            <div class="section-heading">
+                <h2>Doctor Management</h2>
+
+                <button id="refreshDoctors" type="button">
+                    Refresh Doctors
+                </button>
+            </div>
+
+            <p id="doctorMessage" aria-live="polite"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Specialization</th>
+                            <th>Experience</th>
+                            <th>Fee</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="doctorTableBody">
+                        <tr>
+                            <td colspan="6">Loading doctors...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add New Doctor -->
+            <h3>Add New Doctor</h3>
+
+            <form id="doctorForm">
+
+                <label for="doctorName">Doctor Name</label>
+                <input
+                    type="text"
+                    id="doctorName"
+                    required
+                >
+
+                <label for="doctorEmail">Email</label>
+                <input
+                    type="email"
+                    id="doctorEmail"
+                    required
+                >
+
+                <label for="specialization">Specialization</label>
+                <input
+                    type="text"
+                    id="specialization"
+                    required
+                >
+
+                <label for="qualifications">Qualifications</label>
+                <input
+                    type="text"
+                    id="qualifications"
+                    required
+                >
+
+                <label for="experience">Experience (Years)</label>
+                <input
+                    type="number"
+                    id="experience"
+                    min="0"
+                    required
+                >
+
+                <label for="consultationFee">Consultation Fee</label>
+                <input
+                    type="number"
+                    id="consultationFee"
+                    min="0"
+                    required
+                >
+
+                <label for="availability">
+                    Available Days (comma separated)
+                </label>
+
+                <input
+                    type="text"
+                    id="availability"
+                    placeholder="Monday, Wednesday, Friday"
+                    required
+                >
+
+                <button type="submit" id="addDoctorButton">
+                    Add Doctor
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

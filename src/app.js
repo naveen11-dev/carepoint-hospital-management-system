@@ -5,6 +5,8 @@ const session = require('express-session');
 
 const authRoutes = require('./routes/authRoutes');
 const doctorRoutes = require('./routes/doctorRoutes');
+const appointmentRoutes = require('./routes/appointmentRoutes');
+const doctorAccountRoutes =require('./routes/doctorAccountRoutes');
 
 const app = express();
 
@@ -36,7 +38,8 @@ app.use('/api/auth', authRoutes);
 
 // Doctor routes
 app.use('/api/doctors', doctorRoutes);
-
+app.use('/api/appointments', appointmentRoutes);
+app.use('/api/doctor-accounts', doctorAccountRoutes);
 // Serve frontend files
 app.use(express.static(path.join(__dirname, '../public')));
 

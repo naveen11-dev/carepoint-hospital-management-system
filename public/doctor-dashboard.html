@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Dashboard | CarePoint</title>
+
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/doctor-dashboard.css">
+    <link rel="stylesheet" href="/css/auth.css">
+<link rel="stylesheet" href="/css/doctor-dashboard.css">
+
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/doctor-dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="doctor-header">
+
+        <a href="/" class="logo">CarePoint</a>
+
+        <div class="header-right">
+            <span>Doctor Portal</span>
+
+            <button
+                id="logoutButton"
+                type="button">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <main class="doctor-container">
+
+        <!-- Welcome -->
+        <section class="welcome-section">
+
+            <h1>Doctor Dashboard</h1>
+
+            <p>
+                Welcome to your CarePoint professional workspace.
+                Manage and review your appointments here.
+            </p>
+
+        </section>
+
+        <!-- Doctor Profile -->
+        <section class="doctor-card">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-grid">
+
+                <div>
+                    <span>Doctor Name</span>
+                    <strong id="doctorName">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+                    <strong id="doctorEmail">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Specialization</span>
+                    <strong id="doctorSpecialization">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Qualifications</span>
+                    <strong id="doctorQualifications">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Experience</span>
+                    <strong id="doctorExperience">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Availability</span>
+                    <strong id="doctorAvailability">Loading...</strong>
+                </div>
+
+            </div>
+
+            <p id="doctorMessage" role="status"></p>
+
+        </section>
+
+        <!-- Appointment Summary -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <h3>Total Appointments</h3>
+                <p id="totalAppointments">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Appointments</h3>
+                <p id="pendingAppointments">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Approved Appointments</h3>
+                <p id="approvedAppointments">0</p>
+            </div>
+
+        </section>
+
+        <!-- Appointment List -->
+        <section class="doctor-card">
+
+            <div class="section-heading">
+
+                <h2>My Appointments</h2>
+
+                <button
+                    id="refreshAppointments"
+                    type="button">
+                    Refresh Appointments
+                </button>
+
+            </div>
+
+            <p id="appointmentMessage" role="status">
+                Loading appointments...
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Patient Email</th>
+                            <th>Appointment Date</th>
+                            <th>Appointment Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading appointments...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

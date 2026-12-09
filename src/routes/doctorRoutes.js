@@ -7,10 +7,22 @@ const {
     getAllDoctors,
     getDoctorById,
     updateDoctor,
-    deleteDoctor
+    deleteDoctor,
+    getMyDoctorProfile
 } = require('../controllers/doctorController');
 
-const { requireAuth, authorizeRoles } = require('../middleware/authMiddleware');
+const {
+    requireAuth,
+    authorizeRoles
+} = require('../middleware/authMiddleware');
+
+// Logged-in doctor's own profile
+router.get(
+    '/me',
+    requireAuth,
+    authorizeRoles('doctor'),
+    getMyDoctorProfile
+);
 
 // View all doctors
 router.get('/', getAllDoctors);

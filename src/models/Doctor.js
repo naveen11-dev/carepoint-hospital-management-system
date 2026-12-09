@@ -3,6 +3,15 @@ const mongoose = require('mongoose');
 
 const doctorSchema = new mongoose.Schema(
     {
+        // Links this professional profile to a doctor login account.
+        // Optional so existing doctor records remain valid.
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            unique: true,
+            sparse: true
+        },
+
         name: {
             type: String,
             required: true,
